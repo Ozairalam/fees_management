@@ -1,0 +1,56 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block page_title %}Payment Details{% endblock %}
+{% block header_title %}Payment Details{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card dashboard-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bi bi-receipt me-2"></i>Payment Receipt
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <tr>
+                            <th>Student Name</th>
+                            <td>{{ payment.student.name }}</td>
+                        </tr>
+                        <tr>
+                            <th>Roll Number</th>
+                            <td>{{ payment.student.roll_number }}</td>
+                        </tr>
+                        <tr>
+                            <th>Amount Paid</th>
+                            <td class="text-success fw-bold">₹{{ payment.amount_paid }}</td>
+                        </tr>
+                        <tr>
+                            <th>Payment Date</th>
+                            <td>{{ payment.payment_date|date:"d M Y" }}</td>
+                        </tr>
+                        <tr>
+                            <th>Payment Mode</th>
+                            <td>{{ payment.get_payment_mode_display }}</td>
+                        </tr>
+                        {% if payment.remarks %}
+                        <tr>
+                            <th>Remarks</th>
+                            <td>{{ payment.remarks }}</td>
+                        </tr>
+                        {% endif %}
+                    </table>
+                    
+                    <div class="mt-3">
+                        <a href="{% url 'payment_list' %}" class="btn btn-outline-primary">
+                            <i class="bi bi-arrow-left me-2"></i>Back to Payments
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

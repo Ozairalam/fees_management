@@ -1,0 +1,155 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block page_title %}Dashboard{% endblock %}
+{% block header_title %}Dashboard Overview{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-4">
+        <!-- Total Students -->
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card stat-card-primary">
+                <div class="stat-card-body">
+                    <div class="stat-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 class="stat-value">{{ total_students }}</h3>
+                        <p class="stat-label">Total Students</p>
+                    </div>
+                </div>
+                <a href="{% url 'student_list' %}" class="stat-card-footer">
+                    View all students <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Total Fees -->
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card stat-card-info">
+                <div class="stat-card-body">
+                    <div class="stat-icon">
+                        <i class="bi bi-currency-rupee"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 class="stat-value">₹{{ total_fees|floatformat:0|default:"0" }}</h3>
+                        <p class="stat-label">Total Fees</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Fees Collected -->
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card stat-card-success">
+                <div class="stat-card-body">
+                    <div class="stat-icon">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 class="stat-value">₹{{ fees_collected|floatformat:0|default:"0" }}</h3>
+                        <p class="stat-label">Fees Collected</p>
+                    </div>
+                </div>
+                <a href="{% url 'payment_list' %}" class="stat-card-footer">
+                    View payments <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Pending Fees -->
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card stat-card-warning">
+                <div class="stat-card-body">
+                    <div class="stat-icon">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 class="stat-value">₹{{ pending_fees|floatformat:0|default:"0" }}</h3>
+                        <p class="stat-label">Pending Fees</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions & Recent Payments -->
+    <div class="row g-4">
+        <!-- Quick Actions -->
+        <div class="col-12 col-lg-4">
+            <div class="card dashboard-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bi bi-lightning-fill me-2"></i>Quick Actions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'student_add' %}" class="btn btn-outline-primary">
+                            <i class="bi bi-person-plus me-2"></i>Add New Student
+                        </a>
+                        <a href="{% url 'payment_add' %}" class="btn btn-outline-success">
+                            <i class="bi bi-plus-circle me-2"></i>Record Payment
+                        </a>
+                        <a href="{% url 'student_list' %}" class="btn btn-outline-info">
+                            <i class="bi bi-list-ul me-2"></i>View All Students
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Payments -->
+        <div class="col-12 col-lg-8">
+            <div class="card dashboard-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">
+                        <i class="bi bi-clock-history me-2"></i>Recent Payments
+                    </h5>
+                    <a href="{% url 'payment_list' %}" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+                <div class="card-body p-0">
+                    {% if recent_payments %}
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Mode</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for payment in recent_payments %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ payment.student.name }}</strong>
+                                        <br><small class="text-muted">{{ payment.student.roll_number }}</small>
+                                    </td>
+                                    <td class="text-success fw-bold">₹{{ payment.amount_paid }}</td>
+                                    <td>{{ payment.payment_date|date:"d M Y" }}</td>
+                                    <td>
+                                        <span class="badge bg-secondary">{{ payment.get_payment_mode_display }}</span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="bi bi-inbox text-muted" style="font-size: 3rem;"></i>
+                        <p class="text-muted mt-3">No payments recorded yet</p>
+                        <a href="{% url 'payment_add' %}" class="btn btn-primary">
+                            <i class="bi bi-plus-circle me-2"></i>Record First Payment
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
